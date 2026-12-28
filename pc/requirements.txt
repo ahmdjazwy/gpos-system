@@ -1,0 +1,10 @@
+customtkinter>=5.2.2
+pillow>=10.0.0
+openpyxl>=3.1.0
+reportlab>=3.6.8
+arabic-reshaper>=3.0.0
+python-bidi>=0.4.2
+cryptography>=41.0.0
+python-barcode>=0.15
+# اختياري لمسح الباركود بالكاميرا على الكمبيوتر:
+# opencv-python>=4.8

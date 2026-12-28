@@ -1,0 +1,61 @@
+name: gpos
+description: "GPOS - نظام نقاط بيع عربي يعمل بدون إنترنت (Android)."
+publish_to: 'none'
+version: 1.5.2+2031
+
+environment:
+  sdk: ^3.5.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # قاعدة البيانات المحلية (SQLite)
+  sqflite: ^2.3.3+1
+  path: ^1.9.0
+  path_provider: ^2.1.4
+  # تنسيق الأرقام والتواريخ
+  intl: ^0.19.0
+  # تشفير سلسلة سجل التدقيق (SHA-256)
+  crypto: ^3.0.5
+  # إدارة حالة بسيطة وواضحة
+  provider: ^6.1.2
+  # مشاركة/حفظ ملفات النسخ الاحتياطي
+  share_plus: ^10.0.2
+  file_picker: ^8.1.2
+  # مسح الباركود بالكاميرا
+  mobile_scanner: ^5.2.3
+  # توليد إيصالات وملصقات باركود PDF
+  pdf: ^3.11.1
+  printing: ^5.13.3
+  image_picker: ^1.1.2
+  url_launcher: ^6.3.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  sqflite_common_ffi: ^2.3.4+4
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/
+  fonts:
+    - family: Kufi
+      fonts:
+        - asset: assets/fonts/NotoKufiArabic-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/NotoKufiArabic-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/NotoKufiArabic-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/NotoKufiArabic-ExtraBold.ttf
+          weight: 800
+    # خط لاتيني للفواصل والأرقام اللي خط الكوفي ما فيهاش (مثل النقطة .)
+    - family: Latin
+      fonts:
+        - asset: assets/fonts/Roboto-Regular.ttf
+          weight: 400

@@ -1,0 +1,4 @@
+Noto Naskh Arabic (Regular/Bold) - Google Noto Fonts
+Licensed under the SIL Open Font License 1.1 (OFL).
+https://fonts.google.com/noto
+DejaVu Sans: free Bitstream Vera/DejaVu license, redistribution allowed. Used for PDF (Arabic + Latin glyphs).

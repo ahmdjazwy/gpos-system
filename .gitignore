@@ -1,0 +1,56 @@
+# ---- بايثون (تطبيق الكمبيوتر) ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# قاعدة البيانات والنسخ الاحتياطية والملفات المولّدة وقت التشغيل
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+pc/storage/backups/*
+pc/storage/exports/*
+pc/storage/invoices/*
+pc/storage/logs/*
+!pc/storage/*/.gitkeep
+backup/
+*.log
+
+# ---- Flutter / Dart (تطبيق التلفون) ----
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+phone/build/
+*.iml
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# ---- أندرويد ----
+phone/android/.gradle/
+phone/android/local.properties
+phone/android/key.properties
+*.jks
+*.keystore
+*.apk
+*.aab
+
+# ---- أسرار وملفات بيئة ----
+.env
+.env.*
+*.pem
+*.key
+secrets.json
+
+# ---- محرر ونظام ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

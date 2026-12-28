@@ -1,0 +1,79 @@
+plugins {
+    id "com.android.application"
+    id "kotlin-android"
+    id "dev.flutter.flutter-gradle-plugin"
+}
+
+// مفتاح التوقيع للإصدار النهائي (Google Play).
+// ضع ملف key.properties في مجلد android/ بالمفاتيح التالية:
+//   storeFile=...  storePassword=...  keyAlias=...  keyPassword=...
+// إن لم يوجد الملف، يُوقَّع البناء بمفتاح التطوير حتى تستطيع التجربة فوراً.
+def keystorePropertiesFile = rootProject.file("key.properties")
+def keystoreProperties = new Properties()
+def hasReleaseKey = false
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+    hasReleaseKey = true
+}
+
+// ---- رقم النسخة من pubspec.yaml ----
+def _pubspec = new File(rootProject.projectDir.parentFile, 'pubspec.yaml')
+def _versionLine = _pubspec.readLines().find { it.trim().startsWith('version:') } ?: 'version: 1.0.0+1'
+def _versionValue = _versionLine.split(':', 2)[1].trim()
+def _versionParts = _versionValue.split('\\+')
+def appVersionName = _versionParts[0]
+def appVersionCode = _versionParts.length > 1 ? (_versionParts[1] as int) : 1
+
+android {
+    namespace = "ly.gpos.app"
+    compileSdk = 35
+    ndkVersion = flutter.ndkVersion
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+
+    packagingOptions {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
+
+    defaultConfig {
+        applicationId = "ly.gpos.app"
+        minSdk = 23
+        targetSdk = 35
+        // رقم النسخة يُقرأ من pubspec.yaml مباشرة، عشان يبقى صحيح حتى لو
+        // انبنى الـAPK بأمر gradle بدون أداة flutter (طريقة البناء عندنا).
+        versionCode = appVersionCode
+        versionName = appVersionName
+    }
+
+    signingConfigs {
+        if (hasReleaseKey) {
+            release {
+                storeFile = file(keystoreProperties['storeFile'])
+                storePassword = keystoreProperties['storePassword']
+                keyAlias = keystoreProperties['keyAlias']
+                keyPassword = keystoreProperties['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig = hasReleaseKey ? signingConfigs.release : signingConfigs.debug
+            minifyEnabled = false
+            shrinkResources = false
+        }
+    }
+}
+
+flutter {
+    source = "../.."
+}
